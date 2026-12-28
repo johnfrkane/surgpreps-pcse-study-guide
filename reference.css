@@ -1,5 +1,4 @@
 :root {
-  --orange: #a33b12;
   --gray: #62554b;
   --reference-width: 78rem;
 }
@@ -14,7 +13,7 @@ body { font-size: 1rem; }
 
 a:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--dark);
   outline-offset: 3px;
 }
 
@@ -69,6 +68,13 @@ summary:focus-visible {
   border-bottom-color: var(--rule);
 }
 
+.guide-logo {
+  display: block;
+  width: 9rem;
+  height: auto;
+  margin: 0 0 .65rem;
+}
+
 .page-title {
   max-width: 26ch;
   margin: 0;
@@ -107,17 +113,24 @@ summary:focus-visible {
 
 .part-nav a span { font-weight: 500; }
 
-.part-nav a:hover,
-.part-nav a[aria-current="page"] {
-  color: var(--orange);
+.part-nav a:hover {
   border-color: var(--orange);
   background: var(--orange-light);
 }
 
+.part-nav a[aria-current="page"],
+.nav-item.active {
+  color: var(--dark);
+  border-color: var(--orange);
+  background: var(--orange);
+}
+
+.guide-footer a { text-decoration-color: var(--orange); }
+
 .main > section + section { margin-top: 2.75rem; }
 
 .main h2[tabindex]:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--dark);
   outline-offset: .2rem;
 }
 
@@ -133,7 +146,7 @@ summary:focus-visible {
 
 .guide-footer a {
   flex-basis: 100%;
-  color: var(--orange);
+  color: var(--dark);
   font-size: .9375rem;
   text-underline-offset: .16em;
 }
