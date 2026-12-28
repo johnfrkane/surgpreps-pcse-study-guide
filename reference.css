@@ -137,6 +137,79 @@ summary:focus-visible {
 .main > section p,
 .main > section li { font-size: max(1em, .875rem); }
 
+.skill-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  margin-top: .35rem;
+}
+
+.skill-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.skill-jumps a,
+.skill-box a {
+  color: var(--dark);
+  text-decoration-color: var(--orange);
+  text-underline-offset: .15em;
+}
+
+.skill-box {
+  margin-block: 1.25rem;
+  padding: clamp(.9rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: .875rem;
+  background: var(--white);
+}
+
+.skill-box h3 { margin: 0 0 .4rem; }
+.skill-box p, .skill-steps { max-width: 68ch; }
+
+.skill-steps {
+  margin-block: .8rem;
+  padding-inline-start: 1.3rem;
+}
+
+.skill-steps li + li { margin-top: .5rem; }
+.skill-steps li::marker { font-weight: 750; }
+
+.skill-note {
+  padding: .7rem .85rem;
+  border-radius: .5rem;
+  background: var(--orange-light);
+}
+
+.skill-video {
+  max-width: 44rem;
+  margin-top: .6rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+
+.skill-video summary {
+  min-height: 2.75rem;
+  padding-block: .6rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.skill-video[open] { padding-bottom: .75rem; }
+
+.skill-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--dark);
+}
+
+.main > section .skill-source { margin: .65rem 0 0; font-size: .875rem; }
+
 .reference-image {
   max-width: 100%;
   height: auto;

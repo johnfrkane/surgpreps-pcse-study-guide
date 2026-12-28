@@ -58,3 +58,15 @@ compact.addEventListener("change", updateLayout);
 updateLayout();
 updateCurrent();
 window.addEventListener("load", () => requestAnimationFrame(focusSection), { once: true });
+
+document.querySelectorAll(".skill-video").forEach((video) => {
+  const player = video.querySelector("[data-skill-video]");
+  video.addEventListener("toggle", () => {
+    if (!video.open || player.firstElementChild) return;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${player.dataset.skillVideo}`;
+    iframe.title = player.dataset.videoTitle;
+    iframe.allowFullscreen = true;
+    player.append(iframe);
+  });
+});
