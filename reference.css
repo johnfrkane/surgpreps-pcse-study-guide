@@ -137,7 +137,10 @@ summary:focus-visible {
 .main > section p,
 .main > section li { font-size: max(1em, .875rem); }
 
-.reference-image { max-width: 100%; }
+.reference-image {
+  max-width: 100%;
+  height: auto;
+}
 
 .guide-footer {
   flex-wrap: wrap;
