@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SurgPrep Pre-Clinical Skills Study Guide | Part B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8581A;
+      --orange-light: #FFF4EE;
+      --orange-fade: rgba(232,88,26,0.12);
+      --dark: #1A1A1A;
+      --cream: #F4EFE9;
+      --white: #FFFFFF;
+      --green: #1D7A40;
+      --green-light: #EEF7F2;
+      --amber: #A86B00;
+      --amber-light: #FEF8E8;
+      --red: #B03030;
+      --red-light: #FDF0EE;
+      --blue: #1A5CA8;
+      --blue-light: #EEF4FD;
+      --purple: #5B2D8E;
+      --purple-light: #F3EEFF;
+      --teal: #0E7C7B;
+      --teal-light: #E8F6F6;
+      --rule: #DDD5CC;
+      --rule-light: #ECE7E2;
+      --gray: #777;
+      --text: #1F1F1F;
+      --soft: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ── LAYOUT ── */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: clamp(180px, 22%, 280px);
+      flex-shrink: 0;
+      background: var(--white);
+      border-right: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-brand {
+      padding: 1.75rem 1.5rem 1.4rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .sidebar-logo {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .sidebar-sub {
+      font-size: 0.7rem;
+      color: var(--gray);
+      margin-top: 0.2rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .sidebar-nav { padding: 1.25rem 0 2rem; flex: 1; }
+
+    .nav-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      padding: 0 1.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.48rem 1.5rem;
+      text-decoration: none;
+      color: var(--soft);
+      font-size: 0.81rem;
+      font-weight: 500;
+      border-left: 2px solid transparent;
+      transition: all 0.12s;
+    }
+
+    .nav-item:hover { color: var(--orange); background: var(--orange-light); }
+
+    .nav-item.active {
+      color: var(--orange);
+      border-left-color: var(--orange);
+      background: var(--orange-light);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--orange);
+      background: var(--orange-light);
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-num { background: var(--orange); color: white; }
+
+    /* ── MAIN ── */
+    .main { flex: 1; padding: 3rem 3.5rem 8rem; min-width: 0; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      border-bottom: 2px solid var(--dark);
+      padding-bottom: 0.75rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .page-title { font-size: 0.88rem; font-weight: 700; }
+    .page-subtitle { font-size: 0.78rem; color: var(--gray); margin-top: 0.1rem; }
+
+    .part-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1.5px solid var(--orange);
+      padding: 0.2rem 0.75rem;
+    }
+
+    /* ── SECTION OPENER ── */
+    .sec { margin: 5rem 0 2rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--dark); }
+    .sec:first-of-type { margin-top: 0; }
+
+    .sec-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    .sec-num {
+      font-size: 5.5rem;
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--orange-fade);
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sec h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      margin-top: -0.4rem;
+      line-height: 1.1;
+    }
+
+    .sec-lead { font-size: 0.92rem; color: var(--soft); margin-top: 0.5rem; line-height: 1.6; }
+
+    /* ── SUBSECTIONS ── */
+    h3.sub {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin: 2rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    h3.sub::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+    /* ── BODY TEXT ── */
+    p { margin-bottom: 0.9rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── RUBRIC GRID ── */
+    .rubric-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 1.5rem 0; }
+
+    .rc { padding: 1.3rem 1.1rem; border-right: 1px solid var(--rule); }
+    .rc:last-child { border-right: none; }
+    .rc.c { background: var(--green-light); }
+    .rc.ab { background: var(--amber-light); }
+    .rc.n { background: var(--red-light); }
+
+    .rc-grade { font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 0.3rem; }
+    .rc.c .rc-grade { color: var(--green); }
+    .rc.ab .rc-grade { color: var(--amber); }
+    .rc.n .rc-grade { color: var(--red); }
+
+    .rc h4 { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+    .rc.c h4 { color: var(--green); }
+    .rc.ab h4 { color: var(--amber); }
+    .rc.n h4 { color: var(--red); }
+    .rc p { font-size: 0.83rem; margin: 0; line-height: 1.55; }
+
+    /* ── CALLOUTS ── */
+    .callout { border-radius: 6px; padding: 1rem 1.2rem; margin: 1.5rem 0; display: flex; gap: 0.85rem; }
+    .callout.tips { background: var(--orange-light); border-left: 3px solid var(--orange); }
+    .callout.note { background: #f0f0f0; border-left: 3px solid #aaa; }
+    .callout.warn { background: var(--amber-light); border-left: 3px solid var(--amber); }
+    .callout.info { background: var(--blue-light); border-left: 3px solid var(--blue); }
+    .callout.critical { background: var(--red-light); border-left: 3px solid var(--red); }
+
+    .callout-icon { font-size: 1rem; line-height: 1.75; flex-shrink: 0; }
+    .callout-body { flex: 1; }
+
+    .callout-label { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+    .callout.tips .callout-label { color: var(--orange); }
+    .callout.note .callout-label { color: #666; }
+    .callout.warn .callout-label { color: var(--amber); }
+    .callout.info .callout-label { color: var(--blue); }
+    .callout.critical .callout-label { color: var(--red); }
+
+    .callout ul { padding-left: 1.15rem; margin: 0; }
+    .callout ul li { font-size: 0.87rem; margin-bottom: 0.3rem; line-height: 1.55; }
+    .callout p { font-size: 0.87rem; margin: 0; }
+
+    /* ── STEPS ── */
+    .steps { list-style: none; padding: 0; margin: 1.25rem 0; position: relative; }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 30px;
+      bottom: 18px;
+      width: 1px;
+      background: var(--rule);
+    }
+
+    .steps li { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; position: relative; }
+
+    .sn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sc { flex: 1; padding-top: 0.2rem; font-size: 0.91rem; line-height: 1.6; }
+    .sc strong { font-weight: 600; color: var(--dark); }
+
+    /* ── BULLETS ── */
+    ul.bul { padding-left: 1.2rem; margin: 0.75rem 0 1rem; }
+    ul.bul li { margin-bottom: 0.4rem; font-size: 0.91rem; line-height: 1.6; }
+
+    /* ── 2-COL CARD GRIDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    /* ── INSTRUMENT CARDS ── */
+    .inst {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inst-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.2rem; }
+    .inst h3 { font-size: 0.93rem; font-weight: 700; }
+
+    .inst-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 0.1rem 0.45rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .inst-sub { font-size: 0.76rem; color: var(--gray); font-style: italic; margin-bottom: 0.7rem; }
+
+    .inst ul { padding-left: 1.1rem; flex: 1; margin-bottom: 0.7rem; }
+    .inst ul li { font-size: 0.82rem; margin-bottom: 0.28rem; line-height: 1.5; }
+
+    .key-point {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      line-height: 1.4;
+      margin-top: auto;
+    }
+
+    /* ── HEMO CARDS ── */
+    .hemo {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .hemo-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 1.1rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .hemo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .hemo-icon.temp { background: var(--amber-light); color: var(--amber); }
+    .hemo-icon.perm { background: var(--green-light); color: var(--green); }
+    .hemo-icon.lig { background: var(--blue-light); color: var(--blue); }
+    .hemo-icon.pharm { background: var(--purple-light); color: var(--purple); }
+    .hemo-icon.coag { background: var(--red-light); color: var(--red); }
+
+    .hemo h3 { font-size: 0.88rem; font-weight: 700; }
+
+    .hemo-body { padding: 0.85rem 1.1rem; }
+    .hemo-body p { font-size: 0.86rem; color: var(--soft); margin-bottom: 0.5rem; }
+    .hemo-body ul { padding-left: 1.1rem; }
+    .hemo-body ul li { font-size: 0.84rem; margin-bottom: 0.3rem; line-height: 1.5; }
+
+    /* ── MATERIAL GRID ── */
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .mat {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .mat h4 { font-size: 0.82rem; font-weight: 700; color: var(--dark); margin-bottom: 0.15rem; }
+    .mat .brand { font-size: 0.71rem; color: var(--gray); font-style: italic; display: block; margin-bottom: 0.4rem; }
+    .mat p { font-size: 0.79rem; color: var(--soft); margin: 0; line-height: 1.5; }
+
+    /* ── NEEDLE GRID ── */
+    .needle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .needle {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .needle h4 { font-size: 0.8rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
+    .needle p { font-size: 0.79rem; color: var(--soft); margin: 0; line-height: 1.5; }
+
+    /* ── KNOT SECTION ── */
+    .knot-group { margin-bottom: 2.5rem; }
+
+    .knot-group h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    /* ── TECHNIQUE CARDS ── */
+    .technique {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .technique h3 { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
+    .technique .achieves { font-size: 0.76rem; color: var(--gray); font-style: italic; margin-bottom: 0.7rem; display: block; }
+
+    .technique ul { padding-left: 1.1rem; flex: 1; margin-bottom: 0.7rem; }
+    .technique ul li { font-size: 0.82rem; margin-bottom: 0.28rem; line-height: 1.5; }
+
+    .quality-bar {
+      font-size: 0.77rem;
+      background: var(--orange-light);
+      border-left: 3px solid var(--orange);
+      padding: 0.3rem 0.65rem;
+      border-radius: 0 4px 4px 0;
+      color: var(--soft);
+      line-height: 1.45;
+      margin-top: auto;
+    }
+
+    .quality-bar strong { color: var(--orange); }
+
+    .span2 { grid-column: span 2; }
+
+    /* ── FOOTER ── */
+    footer { margin-top: 5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--gray); }
+
+    /* ── PRINT ── */
+
+
+    @media print {
+      body { background: white; }
+      .sidebar { display: none; }
+      .layout { max-width: 100%; }
+      .main { padding: 1.5rem 2rem; }
+      .card-grid, .material-grid, .needle-grid, .rubric-grid { grid-template-columns: 1fr 1fr; }
+      .inst, .technique, .hemo, .mat { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 780px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; }
+      .main { padding: 2rem 1.25rem 5rem; }
+      .card-grid, .material-grid, .needle-grid, .rubric-grid { grid-template-columns: 1fr; }
+      .span2 { grid-column: span 1; }
+    }
+
+    .support-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.35rem 0 0.4rem;
+    }
+
+    .sec {
+      margin: 4rem 0 2rem;
+    }
+
+    .sec + .sec {
+      margin-top: 3rem;
+    }
+
+    .sec:first-of-type {
+      margin-top: 0;
+    }
+
+    .visual-panel {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 10px 26px rgba(26, 26, 26, 0.05);
+    }
+
+    .visual-panel h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.45rem;
+    }
+
+    .panel-note {
+      font-size: 0.84rem;
+      color: var(--soft);
+      margin: 0 0 0.85rem;
+      line-height: 1.55;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .visual-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), var(--orange-light));
+      border: 1px solid var(--rule-light);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .visual-card strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-top: 0.55rem;
+    }
+
+    .visual-card span {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.77rem;
+      color: var(--soft);
+      line-height: 1.45;
+    }
+
+    .reference-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(221,213,204,0.8);
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(244,239,233,0.92));
+    }
+
+    .reference-image.contain {
+      object-fit: contain;
+      background: #fff;
+      padding: 0.35rem;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .resource-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 0 0 4px rgba(34, 114, 255, 0.1), 0 10px 24px rgba(26, 26, 26, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: block;
+      cursor: pointer;
+    }
+
+    .resource-card:hover,
+    .resource-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 5px rgba(34, 114, 255, 0.18), 0 14px 28px rgba(26, 26, 26, 0.08);
+      border-color: rgba(17, 60, 109, 0.24);
+      outline: none;
+    }
+
+    .resource-card strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .resource-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--soft);
+      line-height: 1.5;
+    }
+
+    .resource-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .resource-tag.watch {
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .resource-tag.read {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .resource-source {
+      margin-top: 0.45rem;
+      font-size: 0.7rem;
+      color: var(--gray);
+    }
+
+    .resource-cue {
+      margin-top: 0.7rem;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+
+    @media print {
+      .resource-grid { grid-template-columns: 1fr 1fr; }
+      .visual-panel, .resource-card { break-inside: avoid; }
+    }
+
+    @media (max-width: 780px) {
+      .resource-grid { grid-template-columns: 1fr; }
+    }
+</style>
+  <link rel="stylesheet" href="./reference.css">
+  <script src="./navigation.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <details class="section-picker">
+      <summary>Sections <span class="current-section" aria-hidden="true">How You'll Be Evaluated</span></summary>
+      <nav class="sidebar-nav" aria-label="Sections in this part">
+      <a href="#rubric"             class="nav-item active" aria-current="location">How You'll Be Evaluated</a>
+      <a href="#instrumentation"    class="nav-item">Instrumentation</a>
+      <a href="#hemostasis"         class="nav-item">Hemostasis</a>
+      <a href="#suture-materials"   class="nav-item">Suture Materials &amp; Needles</a>
+      <a href="#knot-tying"         class="nav-item">Knot Tying</a>
+      <a href="#suture-techniques"  class="nav-item">Suture Techniques</a>
+      <a href="#vessel-drain"       class="nav-item">Vessel &amp; Drain Management</a>
+    </nav>
+    </details>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="guide-content" tabindex="-1">
+
+    <header class="page-header">
+      <h1 class="page-title">SurgPrep Pre-Clinical Skills Study Guide</h1>
+      <nav class="part-nav" aria-label="Study guide parts">
+        <a href="./">Part A <span>Core OR Skills</span></a>
+        <a href="./part-b.html" aria-current="page">Part B <span>Instruments &amp; Suturing</span></a>
+      </nav>
+      <p class="page-subtitle">Skills demonstrated on SurgPrep's Simulated Tissue Pad at surgical pace.</p>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         SECTION 1 — HOW YOU'LL BE EVALUATED
+    ══════════════════════════════════════ -->
+    <section id="rubric">
+      <div class="sec">
+        <h2 tabindex="-1">How You'll Be Evaluated</h2>
+        <p class="sec-lead">Your evaluator will observe you perform each skill on the tissue pad and assign one of three competency ratings.</p>
+      </div>
+
+      <div class="rubric-grid">
+        <div class="rc c">
+          <div class="rc-grade">C</div>
+          <h4>Competent</h4>
+          <p>Performs independently with narration, identifies complications, and considers patient outcome. Deliberate and organized — no supporting cues needed.</p>
+        </div>
+        <div class="rc ab">
+          <div class="rc-grade">AB</div>
+          <h4>Advanced Beginner</h4>
+          <p>Prior experience with acceptable knowledge and skill. May need occasional supportive cues. Knowledge is developing.</p>
+        </div>
+        <div class="rc n">
+          <div class="rc-grade">N</div>
+          <h4>Novice</h4>
+          <p>No experience or knowledge in the situation. Requires multiple supportive cues and additional training before advancing.</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ</div>
+        <div class="callout-body">
+          <span class="callout-label">Part B Performance Standards</span>
+          <ul>
+            <li>All skills are performed on <strong>SurgPrep's Simulated Tissue Pad</strong> at a surgical pace.</li>
+            <li>Demonstrate <strong>appropriate instrument and tissue handling</strong> throughout — forceful or careless technique is assessed as Novice.</li>
+            <li>Sutures must be <strong>equally spaced, equal depth</strong>, and yield properly aligned tissue edges.</li>
+            <li>Knots must use the <strong>correct number of throws</strong> with appropriate tension — never strangulating tissue.</li>
+            <li>Verbalize techniques and considerations that cannot be demonstrated without actual bleeding.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout tips">
+        <div class="callout-icon">✦</div>
+        <div class="callout-body">
+          <span class="callout-label">Knot Throw Reference</span>
+          <ul>
+            <li><strong>Braided suture:</strong> 4–6 throws</li>
+            <li><strong>Monofilament suture:</strong> 7–9 throws</li>
+            <li><strong>All knots:</strong> firm, flat, and secure — <em>never strangulating tissue</em></li>
+            <li>Exception: follow surgeon preference for skin sutures</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 2 — INSTRUMENTATION
+    ══════════════════════════════════════ -->
+    <section id="instrumentation">
+      <div class="sec">
+        <h2 tabindex="-1">Instrumentation</h2>
+        <p class="sec-lead">Verbalize and demonstrate safe, effective use of each instrument with regard for tissue type, projected outcome, and duration of use.</p>
+      </div>
+
+      <div class="callout note">
+        <div class="callout-icon">!</div>
+        <div class="callout-body">
+          <span class="callout-label">For Every Instrument</span>
+          <p>Know the tissue type you're working with and select the instrument accordingly. Always verbalize <em>why</em> you chose that instrument, what you expect it to accomplish, and what complications could arise from improper use.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="inst">
+          <div class="inst-head"><h3>Scalpel</h3><span class="inst-badge">01</span></div>
+          <p class="inst-sub">Blade loading/unloading; incision at correct angle for blade type</p>
+          <ul>
+            <li><strong>Loading:</strong> use a needle holder or hemostat to grip the blade at the spine — never load with bare fingers.</li>
+            <li><strong>Unloading:</strong> fold technique (fold blade forward off handle) or use an instrument — never bare fingers.</li>
+            <li><strong>Blade selection:</strong> #10 (general skin incision), #11 (stab/puncture), #15 (fine/curved work), #20/#22 (large incisions).</li>
+            <li><strong>Incision angle:</strong> perpendicular to skin (90°) for clean, vertical wound edges; bevel angle for undermining only.</li>
+            <li><strong>Grip:</strong> pencil grip for precision; palm grip for longer strokes with controlled pressure.</li>
+          </ul>
+          <div class="key-point">Never recap or pass an open scalpel without a neutral zone technique</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Tissue vs. Suture Scissors</h3><span class="inst-badge">02</span></div>
+          <p class="inst-sub">Dissection with tension/counter-tension; undermining; cutting knot tails</p>
+          <ul>
+            <li><strong>Metzenbaum (tissue):</strong> curved, lightweight; for blunt and sharp dissection of delicate tissue. Never use to cut suture — dulls the blades.</li>
+            <li><strong>Mayo (suture):</strong> heavier, straight or curved; for cutting suture and fibrous tissue.</li>
+            <li><strong>Dissection:</strong> insert closed, spread to separate tissue planes; apply tension/counter-tension to present the tissue.</li>
+            <li><strong>Undermining:</strong> insert parallel to the skin surface, spread to release the dermal-subcutaneous plane without cutting.</li>
+            <li><strong>Knot tail length:</strong> 3–4 mm for buried/absorbable; 5–6 mm for accessible skin sutures.</li>
+          </ul>
+          <div class="key-point">Use each type only for its intended purpose — misuse causes both tissue damage and instrument damage</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Clamps</h3><span class="inst-badge">03</span></div>
+          <p class="inst-sub">Clamping and releasing a simulated vessel</p>
+          <ul>
+            <li><strong>Types:</strong> mosquito hemostat (small vessels), Kelly/Crile (medium), Kocher (toothed, for grasping fascia/tissue), right-angle (around vessels).</li>
+            <li><strong>Clamping:</strong> apply across the vessel with tips just beyond it; close only enough to occlude — full closure crushes tissue.</li>
+            <li><strong>Releasing:</strong> controlled ratchet release; don't let the vessel snap free or it may retract.</li>
+            <li><strong>Passing:</strong> palm-to-palm or ring-to-ring with ratchet oriented toward the recipient's thumb.</li>
+          </ul>
+          <div class="key-point">Clamping too widely damages adjacent tissue; clamping too loosely allows the clamp to slip</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Forceps</h3><span class="inst-badge">04</span></div>
+          <p class="inst-sub">Holding and grasping technique</p>
+          <ul>
+            <li><strong>Toothed (Adson, tissue):</strong> for skin — grips with less crushing force; never use on vessels or bowel.</li>
+            <li><strong>Smooth (thumb forceps):</strong> for delicate tissue, vessels, and bowel — no teeth to tear.</li>
+            <li><strong>Russian/DeBakey:</strong> atraumatic grip for vascular tissue.</li>
+            <li><strong>Grip:</strong> tripod pencil-style grip; use the minimum force needed to hold the tissue securely.</li>
+            <li><strong>Never grasp the needle</strong> during suturing — use the needle holder exclusively for needle control.</li>
+          </ul>
+          <div class="key-point">Crushing fragile tissue with toothed forceps is a common evaluator red flag</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Scissors — General Use</h3><span class="inst-badge">05</span></div>
+          <p class="inst-sub">Proper grip, passing, and control</p>
+          <ul>
+            <li><strong>Correct hold:</strong> thumb and ring finger in rings; index finger along the shank for stability and control.</li>
+            <li><strong>Passing:</strong> closed blades pointing away from recipient; hand off ring-to-ring with the recipient's thumb going into the ring near you.</li>
+            <li><strong>Control:</strong> never cut beyond the tip of the scissors — you lose visualization of what you're cutting.</li>
+            <li><strong>Curved vs. straight:</strong> curved scissors follow tissue planes; straight for straight cuts.</li>
+          </ul>
+          <div class="key-point">Keep scissors closed when not in use and pointed downward or in a neutral direction</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Needle Holders</h3><span class="inst-badge">06</span></div>
+          <p class="inst-sub">Palming; loading and unloading a needle</p>
+          <ul>
+            <li><strong>Loading:</strong> place needle 1/3 to 1/2 from the swage, perpendicular to the jaws, in the tip of the jaws (not the heel).</li>
+            <li><strong>Angle of entry:</strong> needle should enter tissue perpendicular to the surface to follow its natural curve.</li>
+            <li><strong>Palming:</strong> close the ratchet and rotate the instrument into the palm with the needle pointing outward — frees the fingers for other tasks.</li>
+            <li><strong>Unloading:</strong> ring finger in the ring, open the ratchet to release.</li>
+            <li><strong>Types:</strong> Mayo-Hegar (standard), Olsen-Hegar (scissors integrated), Castroviejo (ophthalmic/vascular).</li>
+          </ul>
+          <div class="key-point">Loading in the heel of the jaws is a common error — it reduces control and can bend the needle</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Suction Tips</h3><span class="inst-badge">07</span></div>
+          <p class="inst-sub">Continuous and intermittent suction technique</p>
+          <ul>
+            <li><strong>Yankauer:</strong> large-bore oral/pharyngeal or general field suction.</li>
+            <li><strong>Frazier:</strong> narrow, angled; for deep or delicate fields (neurosurgery, ENT).</li>
+            <li><strong>Poole:</strong> multi-hole sleeve; for abdominal flooding.</li>
+            <li><strong>Continuous:</strong> tip fully submerged in fluid; effective for pooling blood.</li>
+            <li><strong>Intermittent:</strong> thumb over the vent hole controls suction; used near anastomoses and delicate structures to avoid injury.</li>
+          </ul>
+          <div class="key-point">Suctioning directly on bowel serosa or vessels can cause injury — use intermittent technique near delicate structures</div>
+        </div>
+
+        <div class="inst">
+          <div class="inst-head"><h3>Retractors</h3><span class="inst-badge">08</span></div>
+          <p class="inst-sub">Hand-held; traction and counter-traction; self-retaining</p>
+          <ul>
+            <li><strong>Hand-held:</strong> Richardson, Army-Navy, Deaver, S-retractor — held by assistant at surgeon's direction.</li>
+            <li><strong>Self-retaining:</strong> Weitlaner, Balfour, Bookwalter — lock open once placed; free up assistant hands.</li>
+            <li><strong>Traction:</strong> pull tissue away from the operative field. <strong>Counter-traction:</strong> applied in the opposite direction by another retractor or instrument to place tissue under tension for dissection.</li>
+            <li>Use padded retractors for prolonged retraction to reduce pressure injury.</li>
+            <li>Never use a retractor as a lever on bone — fracture or tissue necrosis can result.</li>
+          </ul>
+          <div class="key-point">Sustained retractor pressure causes ischemic injury — communicate with the surgeon about time and reposition as needed</div>
+        </div>
+
+      </div>
+      <div class="support-stack">
+        <div class="visual-panel">
+          <h3>Instrumentation Quick Visual</h3>
+          <p class="panel-note">These reference images are for recognition. Learners should still narrate the identifying feature they see: handle style, jaw length, tip shape, and intended tissue use.</p>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <img class="reference-image contain" src="images/needle-holder-photo.webp" alt="Needle holder photo." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Needle holder</strong>
+              <span>Look for the short, sturdy jaws and crosshatched grip that are meant to secure a suture needle rather than clamp tissue.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image contain" src="images/hemostat-photo.webp" alt="Hemostat photo." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Hemostat / clamp</strong>
+              <span>Look for the ratcheted ring handle and longer tapered jaws that identify a hemostat as a clamping instrument rather than a needle driver.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image" src="images/brown-forceps-photo.webp" alt="Brown forceps photo." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Forceps</strong>
+              <span>Look for the spring-handle profile and fine thumb-controlled tips that distinguish forceps from any ring-handled instrument.</span>
+            </div>
+          </div>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://www.youtube.com/watch?v=aNr5dvF8JWE" target="_blank" rel="noopener noreferrer" aria-label="Open needle holder identification video in a new tab">
+            <span class="resource-tag watch">Watch</span>
+            <strong>Know Your Instruments: Needle Holder</strong>
+            <span>Short focused video on how a needle holder is recognized and why its jaws matter.</span>
+            <span class="resource-source">Source: Learning General Surgery on YouTube</span>
+            <span class="resource-cue">Click to open in new tab - watch video</span>
+          </a>
+          <a class="resource-card" href="https://learning.facs.org/content/acsapds-surgery-resident-skills-curriculum-phase-1" target="_blank" rel="noopener noreferrer" aria-label="Open ACS APDS surgery resident skills curriculum in a new tab">
+            <span class="resource-tag read">Read</span>
+            <strong>ACS/APDS Surgery Resident Skills Curriculum - Phase 1</strong>
+            <span>Phase 1 includes instrument identification, knot tying, suturing, and other core surgical skills.</span>
+            <span class="resource-source">Source: American College of Surgeons</span>
+            <span class="resource-cue">Click to open in new tab - read article</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 3 — HEMOSTASIS
+    ══════════════════════════════════════ -->
+    <section id="hemostasis">
+      <div class="sec">
+        <h2 tabindex="-1">Hemostasis</h2>
+        <p class="sec-lead">Utilize appropriate techniques to assist with hemostasis and understand indications and contraindications. Verbalize techniques that cannot be demonstrated without actual bleeding.</p>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ</div>
+        <div class="callout-body">
+          <span class="callout-label">Factors to Verbalize for Every Method</span>
+          <ul>
+            <li>Size and type of the vessel (arterial vs. venous)</li>
+            <li>Accessibility and depth of the vessel in the field</li>
+            <li>Types of adjacent tissues (bowel, nerves, skin)</li>
+            <li>Whether hemostasis is temporary or permanent</li>
+            <li>Absorbable vs. non-absorbable if suture is used</li>
+            <li>Appropriate suture size and type for the vessel/tissue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hemo">
+        <div class="hemo-head">
+          <div class="hemo-icon temp">TMP</div>
+          <h3>Temporary Hemostasis</h3>
+        </div>
+        <div class="hemo-body">
+          <p>Used to control bleeding while permanent hemostasis is established. Must be removed or replaced — not a final solution.</p>
+          <ul>
+            <li><strong>Clamps (hemostats):</strong> direct clamping of a bleeding vessel. Apply across the vessel with the tips just beyond; do not clamp surrounding tissue.</li>
+            <li><strong>Tourniquet:</strong> pneumatic (controlled pressure) or Esmarch (elastic bandage for exsanguination). Time limit: generally 1.5–2 hours for limbs; document inflation time and communicate to anesthesia.</li>
+            <li><strong>Aneurysm clips:</strong> applied with a specialized applicator in vascular/neurosurgery; provides precise, atraumatic occlusion of small vessels.</li>
+            <li><strong>Vessel loops:</strong> soft silastic loops passed around the vessel with a right-angle clamp; used for retraction and temporary occlusion without crushing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hemo">
+        <div class="hemo-head">
+          <div class="hemo-icon perm">PRM</div>
+          <h3>Permanent Hemostasis</h3>
+        </div>
+        <div class="hemo-body">
+          <p>Intended to permanently control bleeding. Selection depends on vessel size, tissue type, and surgical context.</p>
+          <ul>
+            <li><strong>Clips (Hemoclips, titanium, absorbable polymer):</strong> applied with a clip applier; verify the clip closes completely before releasing. Do not clip near an anastomosis or in infected tissue.</li>
+            <li><strong>Staples:</strong> TA (transverse anastomosis) and GIA (gastrointestinal anastomosis) staplers apply multiple rows of staples simultaneously. Check for misfires before releasing.</li>
+            <li><strong>Skin glue (2-octyl cyanoacrylate / Dermabond):</strong> surface approximation only; wound edges must be dry, clean, and well-approximated. Hold edges together for 30 seconds after application. Do not use on actively bleeding tissue.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hemo">
+        <div class="hemo-head">
+          <div class="hemo-icon lig">LIG</div>
+          <h3>Suture Ligature &amp; Ties</h3>
+        </div>
+        <div class="hemo-body">
+          <p>Most reliable method for vessel control. Suture is placed around or through tissue to permanently occlude a vessel.</p>
+          <ul>
+            <li><strong>Free tie:</strong> suture passed around a clamped vessel, then tied. Use for small to medium vessels that are accessible.</li>
+            <li><strong>Stick tie (suture ligature):</strong> needle passed through the tissue adjacent to the vessel, then the free ends are tied around it. Prevents the ligature from slipping off the vessel end.</li>
+            <li><strong>Figure-of-eight ligature:</strong> for larger vessels where a single tie might slip; provides double occlusion.</li>
+            <li>Select absorbable suture for internal ligatures; non-absorbable for permanent control of major vessels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hemo">
+        <div class="hemo-head">
+          <div class="hemo-icon pharm">PHR</div>
+          <h3>Pharmacologic Agents</h3>
+        </div>
+        <div class="hemo-body">
+          <p>Topical and injectable agents that promote clotting or vasoconstriction. Verbalize the mechanism and appropriate use for each.</p>
+          <ul>
+            <li><strong>Epinephrine:</strong> vasoconstriction; mixed with local anesthetics for wound injection. Contraindicated on end-arterial structures (digits, penis, nose, ears).</li>
+            <li><strong>Thrombin (topical):</strong> activates the clotting cascade on contact. Apply topically only — <strong>never inject</strong> (causes intravascular thrombosis).</li>
+            <li><strong>Gelfoam (absorbable gelatin sponge):</strong> provides a matrix for clot formation; may be soaked in thrombin for enhanced effect. Absorbed within 4–6 weeks.</li>
+            <li><strong>Surgicel (oxidized regenerated cellulose):</strong> promotes platelet aggregation and clotting on contact with blood. Bactericidal properties. Do not use near neural tissue — may cause compression.</li>
+            <li><strong>Bone wax:</strong> mechanical occlusion of bleeding from bone (sternum, skull). Inhibits bone healing — use sparingly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hemo">
+        <div class="hemo-head">
+          <div class="hemo-icon coag">ESU</div>
+          <h3>Electrocoagulation</h3>
+        </div>
+        <div class="hemo-body">
+          <p>Uses electrical current to create heat, coagulating tissue proteins and sealing vessels. Two modes: monopolar and bipolar.</p>
+          <ul>
+            <li><strong>Monopolar:</strong> current flows from active electrode (Bovie pencil) through the patient to the dispersive pad (ESU pad). Offers both cut and coag modes. More tissue spread — keep away from nerves and implants.</li>
+            <li><strong>Bipolar:</strong> current flows only between the two tips of the bipolar forceps. More precise, less lateral thermal spread. Preferred near nerves, delicate structures, and in pediatric cases. Cannot cut.</li>
+            <li><strong>Factors determining use:</strong> vessel size (larger vessels need more coagulation or ligation), tissue type (fatty tissue is a poor conductor), mode (cut vs. coag), power setting, and proximity to nerves or implants.</li>
+            <li><strong>ESU pad placement:</strong> large, flat muscle mass closest to the operative site; avoid bony prominences, scar tissue, and implants.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 4 — SUTURE MATERIALS & NEEDLES
+    ══════════════════════════════════════ -->
+    <section id="suture-materials">
+      <div class="sec">
+        <h2 tabindex="-1">Suture Materials &amp; Needles</h2>
+        <p class="sec-lead">Selecting the right suture for the right tissue is a fundamental clinical judgment. Know the properties of each material and when to use it.</p>
+      </div>
+
+      <h3 class="sub">Suture Sizing</h3>
+      <p>Suture is measured on the USP scale. Counterintuitively, <strong>larger numbers mean smaller diameter</strong>: 5-0 is finer than 3-0, which is finer than 0. For context: 5-0 for vascular anastomosis, 3-0 to 4-0 for skin, 0 to #1 for fascia.</p>
+
+      <div class="callout tips">
+        <div class="callout-icon">✦</div>
+        <div class="callout-body">
+          <span class="callout-label">Braided vs. Monofilament</span>
+          <ul>
+            <li><strong>Braided:</strong> better handling and knot security; more tissue drag; higher infection risk (bacteria harbor in interstices).</li>
+            <li><strong>Monofilament:</strong> less tissue drag; smoother passage; less bacterial harboring; more memory (harder to handle, more throws needed for secure knots).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Absorbable Sutures</h3>
+      <div class="material-grid">
+        <div class="mat">
+          <h4>Catgut — Plain</h4>
+          <span class="brand">Natural / Monofilament</span>
+          <p>Loses tensile strength in 7–10 days. Absorbed by enzymatic digestion in ~70 days. Causes significant tissue reaction. Limited use; replaced by synthetics in most contexts.</p>
+        </div>
+        <div class="mat">
+          <h4>Chromic Catgut</h4>
+          <span class="brand">Natural / Monofilament</span>
+          <p>Chrome treatment slows absorption. Strength lasts 10–21 days; absorbed in ~90 days. Moderate tissue reaction. Used in mucosal closures, subcutaneous tissue.</p>
+        </div>
+        <div class="mat">
+          <h4>Vicryl (Polyglactin 910)</h4>
+          <span class="brand">Synthetic / Braided</span>
+          <p>Loses strength at 3–4 weeks; fully absorbed in 56–70 days. Excellent handling. Used widely for deep closures, fascial layers, subcutaneous tissue.</p>
+        </div>
+        <div class="mat">
+          <h4>Monocryl (Poliglecaprone)</h4>
+          <span class="brand">Synthetic / Monofilament</span>
+          <p>Loses strength in 1–3 weeks; absorbed in 90–120 days. Low tissue reaction. Excellent for subcuticular skin closure. Soft, pliable handling.</p>
+        </div>
+        <div class="mat">
+          <h4>PDS (Polydioxanone)</h4>
+          <span class="brand">Synthetic / Monofilament</span>
+          <p>Slow absorption — strength lasts 4–6 weeks; absorbed in 180–210 days. Ideal for slow-healing tissue (fascia, pediatric repairs). High memory — secure knots require more throws.</p>
+        </div>
+        <div class="mat">
+          <h4>Maxon (Polyglyconate)</h4>
+          <span class="brand">Synthetic / Monofilament</span>
+          <p>Similar profile to PDS. Strength for 3–4 weeks; absorbed ~180 days. Good for fascial and abdominal wall closures.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Non-Absorbable Sutures</h3>
+      <div class="material-grid">
+        <div class="mat">
+          <h4>Silk</h4>
+          <span class="brand">Natural / Braided</span>
+          <p>Excellent handling and knot security. Loses tensile strength over time; encapsulated rather than absorbed. Used for ties, GI anastomoses, and skin (where removal is planned).</p>
+        </div>
+        <div class="mat">
+          <h4>Nylon (Ethilon)</h4>
+          <span class="brand">Synthetic / Monofilament</span>
+          <p>Strong, minimal tissue reaction. High memory — requires 7–9 throws. Used for skin closure, cardiovascular, tendon repair. Slowly loses strength over years in vivo.</p>
+        </div>
+        <div class="mat">
+          <h4>Prolene (Polypropylene)</h4>
+          <span class="brand">Synthetic / Monofilament</span>
+          <p>Maintains strength indefinitely. Extremely low tissue reactivity. Preferred for vascular anastomoses, hernia repair, and running subcuticular skin closure.</p>
+        </div>
+        <div class="mat">
+          <h4>Ethibond (Polyester)</h4>
+          <span class="brand">Synthetic / Braided</span>
+          <p>High tensile strength; permanent. Used for heart valve repair, tendon repair, and orthopedic applications requiring permanent fixation.</p>
+        </div>
+        <div class="mat">
+          <h4>Steel (Stainless)</h4>
+          <span class="brand">Metal / Monofilament or Twisted</span>
+          <p>Maximum tensile strength; minimal tissue reaction. Used for sternal closure, tendon repair, and orthopedic wire. Difficult to handle; risk of kinking.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Needle Types</h3>
+      <div class="needle-grid">
+        <div class="needle">
+          <h4>Conventional Cutting</h4>
+          <p>Triangular cross-section; cutting edge on the inner concave curve. Used for tough tissue (skin, fascia). More tear-through risk at the inner edge.</p>
+        </div>
+        <div class="needle">
+          <h4>Reverse Cutting</h4>
+          <p>Cutting edge on the outer convex curve. Stronger; reduced risk of tissue tear-through. Most common needle for skin closure and tough tissue.</p>
+        </div>
+        <div class="needle">
+          <h4>Taper / Round</h4>
+          <p>No cutting edge — pierces by stretching tissue aside. Less trauma. Used for muscle, fascia, bowel, vessels, and any tissue where a cutting edge would cause unnecessary damage.</p>
+        </div>
+        <div class="needle">
+          <h4>Blunt Taper</h4>
+          <p>Rounded, blunt tip. For friable tissue (liver, kidney), fascia in high-HIV risk cases (reduces glove puncture). Does not penetrate tough tissue.</p>
+        </div>
+        <div class="needle">
+          <h4>Tapercut</h4>
+          <p>Taper body with a short cutting tip. Used for calcified or tough tissue where initial penetration is difficult but tissue trauma should be minimized (e.g., calcified fascia).</p>
+        </div>
+        <div class="needle">
+          <h4>Needle Curvature</h4>
+          <p>3/8 circle: standard for most open surgery. 1/2 circle: for deep or confined spaces. Curved needles follow the arc of the wrist rotation for proper tissue passage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 5 — KNOT TYING
+    ══════════════════════════════════════ -->
+    <section id="knot-tying">
+      <div class="sec">
+        <h2 tabindex="-1">Knot Tying</h2>
+        <p class="sec-lead">All knots must be tied at surgical pace — firm and secure without strangulating tissue. Each technique has distinct hand mechanics and specific applications.</p>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-body">
+          <span class="callout-label">Common Knot Failure Modes</span>
+          <ul>
+            <li><strong>Granny knot:</strong> throws crossing in the same direction — knot slips under tension. Always alternate throw direction for a square knot.</li>
+            <li><strong>Overtightening:</strong> strangulates tissue, causing ischemia and necrosis. The tissue should be approximated, not compressed.</li>
+            <li><strong>Too few throws:</strong> knot loosens over time, especially with monofilament. Use 7–9 throws for monofilament suture.</li>
+            <li><strong>Short tails:</strong> tails that are too short may allow knot unraveling. Never cut tails flush.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="knot-group">
+        <h4>Two-Handed Tie</h4>
+        <p style="font-size:0.91rem;color:var(--soft);margin-bottom:0.85rem;">The foundation of surgical knot tying. Both hands work simultaneously to form each throw. Produces a flat, square knot with consistent tension control.</p>
+        <ol class="steps">
+          <li><span class="sn">1</span><div class="sc">Hold one end of the suture in each hand, crossing the strand from the dominant hand over the non-dominant strand.</div></li>
+          <li><span class="sn">2</span><div class="sc">Loop the dominant strand under the non-dominant strand and pull through to create the first throw. Pull in opposite directions — horizontally — to seat the throw flat.</div></li>
+          <li><span class="sn">3</span><div class="sc">Reverse directions: now cross the non-dominant strand over the dominant and loop through to form the second throw in the opposite direction. This creates a square knot.</div></li>
+          <li><span class="sn">4</span><div class="sc">Continue alternating throw directions for the required number: <strong>4–6 throws for braided; 7–9 for monofilament</strong>.</div></li>
+          <li><span class="sn">5</span><div class="sc">Cut tails: 3–4 mm for internal buried suture; 5–6 mm for accessible suture.</div></li>
+        </ol>
+      </div>
+
+      <div class="knot-group">
+        <h4>One-Handed Tie</h4>
+        <p style="font-size:0.91rem;color:var(--soft);margin-bottom:0.85rem;">Used in deep or confined spaces where both hands cannot operate simultaneously. Allows tying with one hand while the other stabilizes tension.</p>
+        <ol class="steps">
+          <li><span class="sn">1</span><div class="sc">Hold one strand in the non-dominant hand under controlled tension. The dominant hand forms both throws.</div></li>
+          <li><span class="sn">2</span><div class="sc"><strong>First throw (overhand):</strong> dominant hand loops over both strands, hooks the working strand with the index or middle finger, and pulls it through the loop.</div></li>
+          <li><span class="sn">3</span><div class="sc">Seat the throw flat by pulling horizontally in opposite directions.</div></li>
+          <li><span class="sn">4</span><div class="sc"><strong>Second throw (underhand):</strong> reverse the motion — dominant hand passes under both strands and pulls through to complete the square. Continue alternating for the required throws.</div></li>
+        </ol>
+      </div>
+
+      <div class="knot-group">
+        <h4>Instrument Tie (Surgeon's Knot)</h4>
+        <p style="font-size:0.91rem;color:var(--soft);margin-bottom:0.85rem;">Used when suture length is limited or in confined spaces. Demonstrate both right-handed and left-handed technique. The knot must be flat, secure, and not overly tight.</p>
+        <ol class="steps">
+          <li><span class="sn">1</span><div class="sc">Hold the long end of the suture in the non-dominant hand. Hold the needle holder in the dominant hand.</div></li>
+          <li><span class="sn">2</span><div class="sc"><strong>First throw:</strong> wrap the long strand around the needle holder twice (surgeon's knot / double throw) for initial security. Grasp the short tail with the needle holder jaws and pull through.</div></li>
+          <li><span class="sn">3</span><div class="sc">Seat the double throw flat by pulling the strands in opposite directions — the first throw must lie flat, not wrap around itself.</div></li>
+          <li><span class="sn">4</span><div class="sc"><strong>Second throw:</strong> wrap the long strand around the needle holder once in the <em>opposite direction</em> and pull through. Seat flat.</div></li>
+          <li><span class="sn">5</span><div class="sc">Continue single throws in alternating directions for the required total count. Demonstrate both right-handed and left-handed wrapping direction.</div></li>
+        </ol>
+      </div>
+
+      <div class="knot-group">
+        <h4>Buried Knot</h4>
+        <p style="font-size:0.91rem;color:var(--soft);margin-bottom:0.85rem;">Places the knot deep within tissue so it is not palpable at the surface. Used for subcutaneous and dermal closures. Knot tension must be a firm square knot — no upward tension that would invert the skin edge.</p>
+        <ol class="steps">
+          <li><span class="sn">1</span><div class="sc">Pass the needle through the deep tissue from below, exiting toward the dermis on one side of the wound.</div></li>
+          <li><span class="sn">2</span><div class="sc">Pass the needle through the dermis of the opposite side, entering at the same depth level and exiting toward the deep tissue — the bite is a mirror image of the first, creating a buried suture loop.</div></li>
+          <li><span class="sn">3</span><div class="sc">Tie a square knot using an instrument tie, pulling the knot <strong>downward</strong> into the tissue — never upward, which would invert the skin surface.</div></li>
+          <li><span class="sn">4</span><div class="sc">Trim tails short (2–3 mm) — the knot will be buried and cannot be accessed for trimming later.</div></li>
+        </ol>
+      </div>
+      <div class="support-stack">
+        <div class="visual-panel">
+          <h3>Closure Quality Check</h3>
+          <p class="panel-note">Shift the learner cue from knot geometry to wound appearance: good closures show even spacing, matched wound edges, and slight eversion. Warning signs are gaping, blanching, puckering, or tissue that looks pinched down by tension.</p>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <img class="reference-image contain" src="images/close-up-photo-of-a-sutured-wound-repair.webp" alt="Close-up photo of a sutured wound repair." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Well-approximated closure</strong>
+              <span>Look for edges that meet cleanly, spacing that stays consistent, and tension that holds the wound together without crushing the tissue.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image" src="images/close-up-photo-of-a-sutured-wound-with-uneven-stitch-spacing.webp" alt="Close-up photo of a sutured wound with uneven stitch spacing." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Uneven suture spacing</strong>
+              <span>Use this photo to teach that spacing should stay consistent from stitch to stitch. Irregular gaps or crowded placement make the closure look uneven and can distribute tension poorly.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image" src="images/close-up-photo-of-sutures-on-a-knee.webp" alt="Close-up photo of sutures on a knee." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Too tight or pinched</strong>
+              <span>Teach learners to notice puckering, crowding, and skin that looks pinched upward by the stitch instead of resting in a gentle, even line.</span>
+            </div>
+          </div>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://www.youtube.com/watch?v=t3ODIsIj5x4" target="_blank" rel="noopener noreferrer" aria-label="Open two-handed surgical square knot video in a new tab">
+            <span class="resource-tag watch">Watch</span>
+            <strong>How to Tie a Two-Handed Surgical Square Knot</strong>
+            <span>Short demonstration focused on the hand motion that creates a true square knot.</span>
+            <span class="resource-source">Source: Stanford Surgery on YouTube</span>
+            <span class="resource-cue">Click to open in new tab - watch video</span>
+          </a>
+          <a class="resource-card" href="https://www.msdmanuals.com/en-au/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-simple-interrupted-sutures" target="_blank" rel="noopener noreferrer" aria-label="Open simple interrupted sutures article in a new tab">
+            <span class="resource-tag read">Read</span>
+            <strong>How To Repair a Laceration With Simple Interrupted Sutures</strong>
+            <span>Includes instrument-tie guidance, throw sequence, and reminders about flat square-knot formation.</span>
+            <span class="resource-source">Source: MSD Manual Professional Edition</span>
+            <span class="resource-cue">Click to open in new tab - read article</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 6 — SUTURE TECHNIQUES
+    ══════════════════════════════════════ -->
+    <section id="suture-techniques">
+      <div class="sec">
+        <h2 tabindex="-1">Suture Techniques</h2>
+        <p class="sec-lead">All techniques must be performed on the tissue pad at surgical pace — equally spaced, equal depth, properly aligned tissue edges, appropriate tension.</p>
+      </div>
+
+      <div class="callout note">
+        <div class="callout-icon">!</div>
+        <div class="callout-body">
+          <span class="callout-label">Tissue Eversion vs. Inversion</span>
+          <p>Most skin closures aim for slight <strong>eversion</strong> (edges turning slightly outward) — everted edges heal with a flat scar. Inverted edges create a depressed scar or risk wound dehiscence. Achieving eversion is a core quality indicator for most suture techniques.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="technique">
+          <h3>Simple Interrupted</h3>
+          <span class="achieves">Basic individual suture; edges approximated independently</span>
+          <ul>
+            <li>Needle enters perpendicular to the skin, 4–6 mm from the wound edge.</li>
+            <li>Passes through epidermis and dermis; the bite should be <strong>wider at the base than at the surface</strong> to evert edges.</li>
+            <li>Exit on the opposite side at equal depth and equal distance from the wound edge.</li>
+            <li>Tie at the side of the wound — not over the incision line.</li>
+            <li>Sutures equally spaced along the wound length.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Everted edges, equal bite depth, equal spacing, knot placed to side</div>
+        </div>
+
+        <div class="technique">
+          <h3>Undermining</h3>
+          <span class="achieves">Releases wound tension to allow edge approximation without excessive skin tension</span>
+          <ul>
+            <li>Insert scissors (Metzenbaum) or scalpel handle parallel to the skin surface just below the dermis.</li>
+            <li>Spread scissors horizontally to separate the dermal-subcutaneous plane — do not cut blindly.</li>
+            <li>Work parallel to and 1–2 cm away from the wound edge; the released tissue "slides" toward the center.</li>
+            <li>Do not undermine so widely that you damage the blood supply to the wound edge.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Clean tissue plane release; no buttonholing; wound edges approximate without tension</div>
+        </div>
+
+        <div class="technique">
+          <h3>Figure-of-Eight</h3>
+          <span class="achieves">Extra holding strength for fascial defects and vessel ligation</span>
+          <ul>
+            <li>First bite: enter one side of the tissue and exit on the other, crossing the wound diagonally.</li>
+            <li>Second bite: re-enter the first side at a point adjacent to the exit, cross back diagonally to the second side — the suture forms an X when viewed from above.</li>
+            <li>Tie with a square knot; the dual crossing provides redundant closure.</li>
+            <li>Sutures must be equally spaced; bites should mirror each other in depth and distance.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Symmetrical X pattern; equal bites; appropriate tension — not cutting through tissue</div>
+        </div>
+
+        <div class="technique">
+          <h3>Horizontal Mattress</h3>
+          <span class="achieves">Everts wound edges; distributes tension over a wide area; reduces dead space</span>
+          <ul>
+            <li>First bite: enter perpendicular, 5–8 mm from the wound edge; cross to the opposite side at equal depth.</li>
+            <li>Without cutting, pass the needle back parallel to the first bite, 5–8 mm away, and cross back to the original side.</li>
+            <li>Tie on the same side as the first entry — the suture runs parallel to the wound on both surfaces.</li>
+            <li>The crossing threads lie perpendicular to the wound, distributing tension broadly.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Strong eversion; parallel bites equal distance from wound; appropriate tension — not strangulating</div>
+        </div>
+
+        <div class="technique">
+          <h3>Vertical Mattress</h3>
+          <span class="achieves">Closes deep and superficial layers simultaneously; maximizes eversion</span>
+          <ul>
+            <li><strong>Far-far:</strong> first bite enters 4–8 mm from wound edge, passes deep through both wound walls, exits 4–8 mm from the edge on the other side.</li>
+            <li><strong>Near-near:</strong> reverse needle direction; enter 1–2 mm from the wound edge at a shallow (dermal) depth; cross and exit 1–2 mm from edge on the original side.</li>
+            <li>Tie on the same side as the initial entry.</li>
+            <li>The far-far bite closes depth; the near-near bite everts the skin surface.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Clear eversion; deep tissue approximated; equal spacing along wound</div>
+        </div>
+
+        <div class="technique">
+          <h3>Running Closure (Baseball Stitch)</h3>
+          <span class="achieves">Rapid continuous closure; tension evenly distributed along entire length</span>
+          <ul>
+            <li>Begin with a simple interrupted suture and tie — this anchors the running suture.</li>
+            <li>Subsequent bites are placed perpendicular to the wound edge with constant, equal tension on the suture between each bite.</li>
+            <li>The suture crosses the wound surface diagonally, creating a baseball seam pattern.</li>
+            <li>Finish: leave the last loop loose, tie to it to anchor the running closure.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Constant tension throughout; perpendicular bites; no puckering; symmetric diagonal crossing</div>
+        </div>
+
+        <div class="technique">
+          <h3>Running Horizontal Mattress</h3>
+          <span class="achieves">Running closure with eversion and broad tension distribution</span>
+          <ul>
+            <li>Begin with an anchoring interrupted horizontal mattress suture and tie.</li>
+            <li>Continue down the wound placing horizontal mattress bites without cutting — maintain constant, equal tension between bites.</li>
+            <li>Each suture loop lies parallel to the wound on the surface; loops are equally spaced.</li>
+            <li>Finish by tying to the last loop to anchor.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Consistent eversion; equal spacing; constant tension — no gathering or puckering</div>
+        </div>
+
+        <div class="technique">
+          <h3>Running Vertical Mattress</h3>
+          <span class="achieves">Running closure approximating both deep and superficial tissue simultaneously</span>
+          <ul>
+            <li>Begin with an anchoring vertical mattress suture and tie.</li>
+            <li>Continue running far-far/near-near bites down the wound, maintaining equal tension and equal spacing between each set of bites.</li>
+            <li>The running version closes depth and everts the surface in a single continuous pass.</li>
+            <li>Finish by tying to the last loop.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Consistent eversion; deep tissue approximated; equal spacing; constant tension throughout</div>
+        </div>
+
+      </div>
+      <div class="support-stack">
+        <div class="visual-panel">
+          <h3>Suture Pattern Map</h3>
+          <p class="panel-note">These reference diagrams separate the visual look of each closure before learners practice the mechanics on the tissue pad.</p>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <img class="reference-image" src="images/simple-interrupted-suture-diagram.svg" alt="Simple interrupted suture diagram." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Interrupted vs. running</strong>
+              <span>Use the simple interrupted diagram to anchor bite spacing, then contrast it verbally with running closure.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image" src="images/vertical-mattress-suture-diagram.svg" alt="Vertical mattress suture diagram." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Vertical mattress</strong>
+              <span>Use the far-far / near-near pattern to reinforce depth closure plus surface eversion.</span>
+            </div>
+            <div class="visual-card">
+              <img class="reference-image" src="images/horizontal-mattress-suture-diagram.svg" alt="Horizontal mattress suture diagram." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <strong>Horizontal mattress</strong>
+              <span>Use the broad spread to remember tension distribution and the risk of tying too tightly.</span>
+            </div>
+          </div>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://www.msdmanuals.com/en-in/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-simple-interrupted-sutures" target="_blank" rel="noopener noreferrer" aria-label="Open simple interrupted sutures multimedia page in a new tab">
+            <span class="resource-tag watch">Watch</span>
+            <strong>Simple interrupted sutures with multimedia</strong>
+            <span>MSD includes a procedure walkthrough plus image and video support for bite depth, spacing, and tie sequence.</span>
+            <span class="resource-source">Source: MSD Manual Professional Edition</span>
+            <span class="resource-cue">Click to open in new tab - multimedia guide</span>
+          </a>
+          <a class="resource-card" href="https://www.msdmanuals.com/professional/injuries-poisoning/lacerations-and-abrasions/lacerations?ruleredirectid=743" target="_blank" rel="noopener noreferrer" aria-label="Open skin lacerations reference page in a new tab">
+            <span class="resource-tag read">Read</span>
+            <strong>Skin Lacerations</strong>
+            <span>Reference page covering simple interrupted, vertical mattress, running closure, and edge-eversion logic.</span>
+            <span class="resource-source">Source: MSD Manual Professional Edition</span>
+            <span class="resource-cue">Click to open in new tab - read article</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SECTION 7 — VESSEL & DRAIN MANAGEMENT
+    ══════════════════════════════════════ -->
+    <section id="vessel-drain">
+      <div class="sec">
+        <h2 tabindex="-1">Vessel &amp; Drain Management</h2>
+        <p class="sec-lead">These skills combine instrumentation, suture technique, and anatomical judgment. Precision and deliberate narration are expected throughout.</p>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="technique">
+          <h3>Free Vessel Ligature</h3>
+          <span class="achieves">Permanent occlusion of a vessel using a tied suture without a needle</span>
+          <ul>
+            <li>Vessel is appropriately clamped with a hemostat — clamp just beyond the intended tie point.</li>
+            <li>Pass the ligature around the hemostat and under the vessel using a right-angle clamp or by hand.</li>
+            <li>Perform a two-handed tie with at least 4 throws (braided) — the first throw is snugged to the vessel before the hemostat is released.</li>
+            <li>After the first throw is tightened, release the clamp slowly while completing the knot.</li>
+            <li>Inspect for leakage. If the vessel bleeds, apply a stick tie (suture ligature) to secure it.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Ligature snugged before clamp release; firm square knot; no leakage on inspection; minimum 4 throws</div>
+        </div>
+
+        <div class="technique">
+          <h3>Purse String Suture</h3>
+          <span class="achieves">Circumferential closure of a hollow structure (appendix stump, bowel, drain site)</span>
+          <ul>
+            <li>Place a series of bites circumferentially around the target structure, equally spaced — do not cut between bites.</li>
+            <li>Bites should be in the seromuscular layer (not through-and-through for bowel) to avoid leakage.</li>
+            <li>After completing the circle, pull both ends taut to invert the stump or tighten the opening.</li>
+            <li>Tie with a secure square knot — the approximated tissue should be well-inverted with no gaps.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Equal spacing; complete circle without gaps; well-inverted and approximated on tightening; secure tie</div>
+        </div>
+
+        <div class="technique">
+          <h3>Securing a Penrose Drain</h3>
+          <span class="achieves">Anchors a soft rubber drain to the skin at its exit site</span>
+          <ul>
+            <li>The Penrose drain exits through a separate stab wound from the main incision.</li>
+            <li>Pass a heavy non-absorbable suture (e.g., 2-0 silk or nylon) through the skin at the drain exit site.</li>
+            <li>Loop the suture around the drain at least once — this prevents the drain from migrating in or out.</li>
+            <li>Tie a secure square knot. The drain should be secured firmly but not constricted.</li>
+            <li>A safety pin is placed through the drain proximal to the skin to provide a secondary stop against inward migration.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Drain secured without kinking; suture looped around drain; safety pin in place; non-absorbable suture used</div>
+        </div>
+
+        <div class="technique">
+          <h3>Retention Suture</h3>
+          <span class="achieves">Mass closure of abdominal layers in high-risk wounds to prevent dehiscence</span>
+          <ul>
+            <li>A heavy suture (0 or #1 nylon, polypropylene, or steel) is passed through all layers — skin, subcutaneous, fascia, and sometimes peritoneum — in a single large bite.</li>
+            <li>Bites are placed 2–4 cm from the wound edge and 2–4 cm apart along the wound length.</li>
+            <li>Bolsters (rubber tubing or buttons) are placed under the suture on the skin surface to distribute pressure and prevent the suture from cutting through skin.</li>
+            <li>Tie with firm tension — enough to close the wound without strangulating tissue.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> All layers included in each bite; bolsters in place; appropriate tension; correct suture size for the wound</div>
+        </div>
+
+        <div class="technique">
+          <h3>Injecting Local Anesthetic</h3>
+          <span class="achieves">Demonstrated on tissue pad using syringe and water or saline</span>
+          <ul>
+            <li>Aspirate before injecting — if blood returns, reposition; intravascular injection of epinephrine-containing anesthetic can cause cardiac arrest.</li>
+            <li>Inject slowly while withdrawing the needle — this distributes the anesthetic and prevents pressure necrosis.</li>
+            <li>Infiltrate into the subcutaneous plane for field block; inject intradermally for skin anesthesia.</li>
+            <li>Know maximum dosing: lidocaine 4–5 mg/kg plain; 7 mg/kg with epinephrine. Bupivacaine 2.5 mg/kg.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Aspiration before injection; slow delivery; correct anatomical plane; dose verbalized</div>
+        </div>
+
+        <div class="technique">
+          <h3>Suture Removal</h3>
+          <span class="achieves">Safe removal of skin sutures without contaminating the wound track</span>
+          <ul>
+            <li>Grasp the knot with forceps and elevate gently — do not pull the external portion of the suture through the tissue (contaminated surface).</li>
+            <li>Insert scissors or a suture removal blade under the suture loop on one side of the knot — cut the suture as close to the skin as possible on one side only.</li>
+            <li>Pull the suture through in the direction that draws the cut end through tissue — this ensures only the subcutaneous portion travels through the tissue track.</li>
+            <li>Inspect the wound for any signs of dehiscence, infection, or premature removal before completing all sutures.</li>
+          </ul>
+          <div class="quality-bar"><strong>Quality:</strong> Knot elevated before cutting; suture not pulled through skin surface; wound inspected after removal</div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="guide-footer">
+      <a href="https://johnfrkane.github.io/surgprep-student-cheatsheet/">Review an assigned surgical case in the Student Cheat Sheet</a>
+      <span>SurgPrep Pre-Clinical Skills Study Guide — Part B</span>
+      <span>© SurgPrep</span>
+    </footer>
+
+  </main>
+</div>
+
+
+
+</body>
+</html>
